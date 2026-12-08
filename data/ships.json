@@ -1,7 +1,6 @@
 {
   "shipTrees": {
     "fast": [
-      { "id": "pickle", "name": "Pickle", "shipClass": "fast", "level": 7, "notes": "", "tree": "fast" },
       { "id": "le_cerf", "name": "Le Cerf", "shipClass": "fast", "level": 6, "notes": "", "tree": "fast" },
       { "id": "la_creole", "name": "La Creole", "shipClass": "fast", "level": 5, "notes": "", "tree": "fast" },
       { "id": "surprise", "name": "Surprise", "shipClass": "fast", "level": 4, "notes": "", "tree": "fast" },
@@ -10,12 +9,19 @@
     ],
     "combat": [
       { "id": "horizont", "name": "Horizont", "shipClass": "combat", "level": 7, "notes": "", "tree": "combat" },
-      { "id": "la_salamandre", "name": "La Salamandre", "shipClass": "combat", "level": 6, "notes": "", "tree": "combat" },
+      { "id": "pickle", "name": "Pickle", "shipClass": "combat", "level": 7, "notes": "", "tree": "combat" },
+      { "id": "la_salamandre", "name": "La Salamandre", "shipClass": "combat", "level": 7, "notes": "", "tree": "combat" },
+      { "id": "le_requin", "name": "Le Requin", "shipClass": "combat", "level": 6, "notes": "", "tree": "combat" },
+      { "id": "fair_american", "name": "Fair American", "shipClass": "combat", "level": 6, "notes": "", "tree": "combat" },
       { "id": "black_wind", "name": "Black Wind", "shipClass": "combat", "level": 5, "notes": "", "tree": "combat" },
+      { "id": "diana", "name": "Diana", "shipClass": "combat", "level": 5, "notes": "", "tree": "combat" },
       { "id": "essex", "name": "Essex", "shipClass": "combat", "level": 4, "notes": "", "tree": "combat" },
-      { "id": "devourer", "name": "Devourer", "shipClass": "combat", "level": 4, "notes": "", "tree": "combat" },
+      { "id": "friedrich_wilhelm", "name": "Friedrich Wilhelm", "shipClass": "combat", "level": 4, "notes": "", "tree": "combat" },
       { "id": "anson", "name": "Anson", "shipClass": "combat", "level": 3, "notes": "", "tree": "combat" },
+      { "id": "san_leandro", "name": "San Leandro", "shipClass": "combat", "level": 3, "notes": "", "tree": "combat" },
+      { "id": "al_fatih", "name": "Al-Fatih", "shipClass": "combat", "level": 3, "notes": "", "tree": "combat" },
       { "id": "sans_pareil", "name": "Sans Pareil", "shipClass": "combat", "level": 2, "notes": "", "tree": "combat" },
+      { "id": "montanes", "name": "Montanes", "shipClass": "combat", "level": 2, "notes": "", "tree": "combat" },
       { "id": "victory", "name": "Victory", "shipClass": "combat", "level": 1, "notes": "", "tree": "combat" }
     ],
     "transport": [
@@ -30,27 +36,29 @@
     "heavy": [
       { "id": "phoenix", "name": "Phoenix", "shipClass": "heavy", "level": 6, "notes": "", "tree": "heavy" },
       { "id": "san_martin", "name": "San Martin", "shipClass": "heavy", "level": 5, "notes": "", "tree": "heavy" },
+      { "id": "rota", "name": "Rota", "shipClass": "heavy", "level": 5, "notes": "", "tree": "heavy" },
+      { "id": "tie_long", "name": "Tie Long", "shipClass": "heavy", "level": 5, "notes": "", "tree": "heavy" },
       { "id": "constitution", "name": "Constitution", "shipClass": "heavy", "level": 4, "notes": "", "tree": "heavy" },
+      { "id": "three_hierarchs", "name": "Three Hierarchs", "shipClass": "heavy", "level": 4, "notes": "", "tree": "heavy" },
       { "id": "bellona", "name": "Bellona", "shipClass": "heavy", "level": 3, "notes": "", "tree": "heavy" },
-      { "id": "redoutable", "name": "Redoutable", "shipClass": "heavy", "level": 2, "notes": "", "tree": "heavy" },
-      { "id": "apostolov", "name": "Apostolov", "shipClass": "heavy", "level": 1, "notes": "", "tree": "heavy" }
+      { "id": "georgy_pobedonosec", "name": "Georgy Pobedonosec", "shipClass": "heavy", "level": 3, "notes": "", "tree": "heavy" },
+      { "id": "st._pavel", "name": "St. Pavel", "shipClass": "heavy", "level": 2, "notes": "", "tree": "heavy" },
+      { "id": "vasa", "name": "Vasa", "shipClass": "heavy", "level": 2, "notes": "", "tree": "heavy" },
+      { "id": "apostolov", "name": "12 Apostolov", "shipClass": "heavy", "level": 1, "notes": "", "tree": "heavy" }
     ],
     "siege": [
       { "id": "polacca", "name": "Polacca", "shipClass": "siege", "level": 6, "notes": "", "tree": "siege" },
-      { "id": "le_requin", "name": "Le Requin", "shipClass": "siege", "level": 5, "notes": "", "tree": "siege" },
-      { "id": "kobukson", "name": "Kobukson", "shipClass": "siege", "level": 3, "notes": "", "tree": "siege" },
-      { "id": "adventure", "name": "Adventure", "shipClass": "siege", "level": 2, "notes": "", "tree": "siege" },
-      { "id": "la_royale", "name": "La Royale", "shipClass": "siege", "level": 1, "notes": "", "tree": "siege" }
+      { "id": "kobukson", "name": "Kobukson", "shipClass": "siege", "level": 4, "notes": "", "tree": "siege" }
     ],
     "imperial": [
       { "id": "balloon", "name": "Balloon", "shipClass": "fast", "level": 6, "notes": "", "tree": "imperial" },
       { "id": "black_prince", "name": "Black Prince", "shipClass": "combat", "level": 5, "notes": "", "tree": "imperial" },
+      { "id": "devourer", "name": "Devourer", "shipClass": "combat", "level": 4, "notes": "", "tree": "imperial" },
       { "id": "deadfish", "name": "Deadfish", "shipClass": "combat", "level": 3, "notes": "", "tree": "imperial" },
       { "id": "octopus", "name": "Octopus", "shipClass": "combat", "level": 2, "notes": "", "tree": "imperial" },
       { "id": "huracan", "name": "Huracan", "shipClass": "heavy", "level": 1, "notes": "", "tree": "imperial" }
     ],
     "premium": [
-      { "id": "savannah", "name": "Savannah", "shipClass": "fast", "level": 6, "notes": "", "tree": "premium" },
       { "id": "golden_apostle", "name": "Golden Apostle", "shipClass": "siege", "level": 6, "notes": "", "tree": "premium" },
       { "id": "shunsen", "name": "Shunsen", "shipClass": "combat", "level": 6, "notes": "", "tree": "premium" },
       { "id": "eagle", "name": "Eagle", "shipClass": "siege", "level": 5, "notes": "", "tree": "premium" },
@@ -60,22 +68,21 @@
       { "id": "red_arrow", "name": "Red Arrow", "shipClass": "combat", "level": 4, "notes": "", "tree": "premium" },
       { "id": "sparrow", "name": "Sparrow", "shipClass": "siege", "level": 4, "notes": "", "tree": "premium" },
       { "id": "savannah", "name": "Savannah", "shipClass": "fast", "level": 4, "notes": "", "tree": "premium" },
-      { "id": "friedrich_wilhelm", "name": "Friedrich Wilhelm", "shipClass": "transport", "level": 4, "notes": "", "tree": "premium" },
       { "id": "flying_cloud", "name": "Flying Cloud", "shipClass": "transport", "level": 4, "notes": "", "tree": "premium" },
-      { "id": "three_hierarchs", "name": "Three Hierarchs", "shipClass": "heavy", "level": 4, "notes": "", "tree": "premium" },
       { "id": "prinz_willem", "name": "Prinz Willem", "shipClass": "transport", "level": 3, "notes": "", "tree": "premium" },
       { "id": "le_saint_louis", "name": "Le Saint Louis", "shipClass": "combat", "level": 3, "notes": "", "tree": "premium" },
-      { "id": "azov", "name": "Azov", "shipClass": "heavy", "level": 3, "notes": "", "tree": "premium" },
       { "id": "shen", "name": "Shen", "shipClass": "siege", "level": 3, "notes": "", "tree": "premium" },
       { "id": "iberia", "name": "Iberia", "shipClass": "fast", "level": 3, "notes": "", "tree": "premium" },
+      { "id": "s_j_nepomuceno", "name": "S. J. Nepomuceno", "shipClass": "heavy", "level": 3, "notes": "", "tree": "premium" },
       { "id": "firestorm", "name": "Firestorm", "shipClass": "fast", "level": 2, "notes": "", "tree": "premium" },
       { "id": "neptuno", "name": "Neptuno", "shipClass": "combat", "level": 2, "notes": "", "tree": "premium" },
-      { "id": "vasa", "name": "Vasa", "shipClass": "heavy", "level": 2, "notes": "", "tree": "premium" },
-      { "id": "st._pavel", "name": "St. Pavel", "shipClass": "heavy", "level": 2, "notes": "", "tree": "premium" },
-      { "id": "montanes", "name": "Montanes", "shipClass": "combat", "level": 2, "notes": "", "tree": "premium" },
+      { "id": "azov", "name": "Azov", "shipClass": "combat", "level": 2, "notes": "", "tree": "premium" },
+      { "id": "redoutable", "name": "Redoutable", "shipClass": "heavy", "level": 2, "notes": "", "tree": "premium" },
+      { "id": "adventure", "name": "Adventure", "shipClass": "siege", "level": 2, "notes": "", "tree": "premium" },
       { "id": "santisima_trinidad", "name": "Santisima Trinidad", "shipClass": "heavy", "level": 1, "notes": "", "tree": "premium" },
       { "id": "de_zeven_provincien", "name": "De Zeven Provincien", "shipClass": "combat", "level": 1, "notes": "", "tree": "premium" },
-      { "id": "sovereign", "name": "Sovereign", "shipClass": "combat", "level": 1, "notes": "", "tree": "premium" }
+      { "id": "sovereign", "name": "Sovereign", "shipClass": "combat", "level": 1, "notes": "", "tree": "premium" },
+      { "id": "la_royale", "name": "La Royale", "shipClass": "siege", "level": 1, "notes": "", "tree": "premium" }
     ]
   }
 }
