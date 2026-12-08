@@ -48,6 +48,83 @@ GUILD_ID=deine_test_server_id
 npm start
 ```
 
+## Raspberry Pi per SSH verwalten
+
+Diese Anleitung geht davon aus, dass Raspberry Pi OS bereits installiert ist
+und der Discord-Bot auf dem Pi unter `~/port_battle` liegt.
+
+### Von Windows aus anmelden
+
+1. Stelle sicher, dass der Pi eingeschaltet ist und dein PC im selben Heimnetz ist.
+2. Öffne auf dem PC **PowerShell**. Melde dich mit dem Benutzer `marco` und der zuletzt bekannten IP-Adresse des Pi an:
+
+   ```powershell
+   ssh marco@192.168.178.113
+   ```
+
+3. Vergleiche bei der ersten Verbindung den angezeigten SSH-Fingerabdruck mit dem des Pi. Den Fingerabdruck kannst du direkt am Pi mit `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` anzeigen, wenn SSH einen ED25519-Schlüssel meldet. Bei Übereinstimmung bestätigst du mit `yes`.
+4. Gib das Passwort des Pi-Benutzers ein. Bei der Eingabe bleiben die Zeichen unsichtbar.
+
+Mit dem Prompt `marco@dc-bot-pi:~ $` bist du auf dem Pi. Führe die folgenden
+Linux-Befehle in dieser SSH-Sitzung aus. Mit `exit` kehrst du zu PowerShell zurück.
+
+### IP-Adresse finden und Verbindungsfehler beheben
+
+Wenn sich die IP-Adresse geändert hat, versuche es über den Hostnamen:
+
+```powershell
+ssh marco@dc-bot-pi.local
+```
+
+Falls Windows den Namen nicht auflösen kann, suche in der FRITZ!Box unter
+**Heimnetz → Netzwerk** nach `dc-bot-pi` und verwende die dort angezeigte
+IPv4-Adresse im `ssh`-Befehl. Mit Bildschirm und Tastatur kannst du die
+IP-Adresse direkt am Pi mit `hostname -I` anzeigen.
+
+| Meldung | Was du prüfen kannst |
+| --- | --- |
+| `Could not resolve hostname` | Verwende die IP-Adresse aus der FRITZ!Box. |
+| `Connection timed out` | Prüfe Strom, LAN-Kabel, Heimnetz und die aktuelle IP. |
+| `Connection refused` | Prüfe am Pi mit `sudo systemctl status ssh`, ob SSH läuft. Falls deaktiviert, aktiviere es mit `sudo raspi-config` unter **Interface Options → SSH**. |
+| `Permission denied` | Prüfe den Benutzernamen `marco` und die eingerichtete Anmeldemethode (Passwort oder SSH-Schlüssel). |
+| `REMOTE HOST IDENTIFICATION HAS CHANGED` | Prüfe, ob die IP noch zum Pi gehört. Vergleiche den Fingerabdruck direkt am Pi, etwa nach einer Neuinstallation, bevor du den gespeicherten Schlüssel ersetzt. |
+
+### Bot auf dem Pi verwalten
+
+```bash
+cd ~/port_battle
+pm2 status
+pm2 logs port-battle-bot --lines 30 --nostream
+```
+
+`pm2 status` zeigt den Prozessstatus. Im Startprotokoll bestätigt `Bot online als ...`
+die Anmeldung bei Discord. Die SSH-Sitzung kannst du schließen, während der Bot
+unter PM2 weiterläuft. Mit `systemctl is-enabled pm2-marco` prüfst du, ob der
+PM2-Dienst beim Start des Pi aktiviert ist.
+
+Wenn du die Discord-Konfiguration ändern willst, öffne auf dem Pi
+`nano ~/port_battle/.env`. Halte den Bot-Token privat. Bei `Missing Access`
+prüfe, ob der Bot auf dem gemeldeten Discord-Server eingeladen ist und ob
+dessen ID in `GUILD_IDS` noch benötigt wird. `GUILD_IDS` hat Vorrang vor
+`GUILD_ID`. Starte den Bot nach Änderungen mit `pm2 restart port-battle-bot` neu.
+
+### Git-Update einspielen
+
+Sobald der Fix auf GitHub in `main` liegt, führe auf dem Pi aus:
+
+```bash
+cd ~/port_battle && git pull --ff-only origin main && npm ci && npm run check && pm2 restart port-battle-bot
+```
+
+Jeder Schritt läuft erst nach Erfolg des vorherigen. Wenn Git wegen lokaler
+Änderungen abbricht, prüfe sie mit `git status` und `git diff`, bevor du sie
+zurückstellst oder übernimmst. Prüfe nach dem Update das PM2-Protokoll und
+teste einen Slash-Befehl in Discord.
+
+`.env`, `data/battles.json` und `data/settings.json` sind lokale Dateien auf
+dem Pi. Sichere sie regelmäßig und überschreibe sie bei Updates nicht mit
+Kopien vom PC.
+
 ## Bot zu Discord hinzufuegen
 
 Benutzte OAuth2-Scopes:
